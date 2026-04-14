@@ -15,14 +15,10 @@ const titleMap = {
   "/block-device": "Block Device",
   "/login-verified": "Login Verified",
 };
-/**
- * Returns the title of a page based on its route path.
- * @param {string} path - The path of the page route.
- * @returns {string} The title of the page with the site name appended.
- */
+
 export const getTitleFromRoute = (path) => {
   if (titleMap[path]) {
-    return `${titleMap[path]} | SocialEcho`;
+    return `${titleMap[path]} | Senior Junior Connect`;
   }
 
   const userProfileRegex = /^\/user\/(\w+)$/;
@@ -31,12 +27,12 @@ export const getTitleFromRoute = (path) => {
     /^\/community\/(\w+)(\/report|\/reported-post|\/moderator)?$/;
 
   if (userProfileRegex.test(path)) {
-    return "User Profile | SocialEcho";
+    return "User Profile | Senior Junior Connect";
   } else if (postRegex.test(path)) {
-    return "Post | SocialEcho";
+    return "Post | Senior Junior Connect";
   } else if (communityRegex.test(path)) {
-    return "Community | SocialEcho";
+    return "Community | Senior Junior Connect";
   }
 
-  return "SocialEcho";
+  return "Senior Junior Connect";
 };

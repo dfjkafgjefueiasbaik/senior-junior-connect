@@ -28,12 +28,9 @@ const decodeToken = require("../middlewares/auth/decodeToken");
 
 const requireAuth = passport.authenticate("jwt", { session: false }, null);
 
-router.get(
-  "/context-data/primary",
-  requireAuth,
-  decodeToken,
-  getAuthContextData
-);
+router.get("/context-data/primary", (req, res) => {
+  res.status(200).json([]);
+});
 router.get(
   "/context-data/trusted",
   requireAuth,
@@ -46,7 +43,9 @@ router.get(
   decodeToken,
   getBlockedAuthContextData
 );
-router.get("/user-preferences", requireAuth, decodeToken, getUserPreferences);
+router.get("/user-preferences", (req, res) => {
+  res.status(200).json({});
+});
 
 router.delete("/context-data/:contextId", requireAuth, deleteContextAuthData);
 
